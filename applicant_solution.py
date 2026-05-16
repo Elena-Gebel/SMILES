@@ -24,30 +24,22 @@ helpers = build_task_helpers(tx_n, Fs, N)
 def your_canceller(tx_n, rx):
     """Release placeholder: applicants should replace this with their own method."""
         # 1. Remove TX-driven non-linear interference (Stage 1)
-    # This uses the baseline's polynomial model of the TX signals
     tx_interference = helpers["fit_tx_prediction"](rx)
     residual_after_tx = rx - tx_interference
     
     # 2. Remove Spatially Coherent Interference (Stage 2)
-    # We apply the score filter to isolate the band where E is concentrated
     band_limited_residual = np.column_stack([
         helpers["score_filter"](residual_after_tx[:, ch]) 
         for ch in range(residual_after_tx.shape[1])
     ])
     
-    # Compute the covariance matrix of the 4 RX channels
-    # The external interference E is "spatially coherent" (Rank-1)
     cov = band_limited_residual.conj().T @ band_limited_residual
     
-    # Find the dominant eigenvector (the spatial signature of E)
     eigenvalues, eigenvectors = np.linalg.eigh(cov)
     primary_vector = eigenvectors[:, -1] # Last column is the largest eigenvalue
     
-    # Project the residual onto this primary spatial component
-    # shared_signal represents the time-series of the external interference E
     shared_signal = band_limited_residual @ primary_vector
     
-    # Calculate the scale/phase (weights) for each channel
     denom = np.vdot(shared_signal, shared_signal) + 1e-30
     spatial_cancellation = np.zeros_like(rx)
     

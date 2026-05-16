@@ -169,13 +169,12 @@ This command:
 
 - loads `challenge.mat`
 - computes the provided baseline
-- runs your implementation from `your_canceller(...)`
+- runs implementation from `your_canceller(...)`
 - writes `results.json`
 
 ## Modifications in `applicant_solution.py`
 
-Compared with the initial starter template, the current `applicant_solution.py`
-includes the following modifications:
+The current `applicant_solution.py` includes the following modifications:
 
 - **Dataset auto-download**: adds `gdown` usage to download `challenge.mat`
   from Google Drive before loading data.
@@ -187,9 +186,6 @@ includes the following modifications:
      - projecting and subtracting the rank-1 shared interference.
 - **End-to-end scoring and export**: runs baseline and custom solution scoring,
   then writes both metrics to `results.json`.
-
-If you meant `application_solution.py`, note that this repository uses
-`applicant_solution.py` as the required entrypoint.
 
 ## Expected `results.json`
 
@@ -208,7 +204,7 @@ Running `python applicant_solution.py` produces a file with the following struct
 }
 ```
 
-The main number of interest is `results.json["yours"]["average_db"]`.
+The main number of interest is `results.json["per_channel_db"]["average_db"]`.
 
 # What is expected from the applicant of SMILES-2026 ?
 
